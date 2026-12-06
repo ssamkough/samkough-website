@@ -1,15 +1,17 @@
 ---
 // A short citation. Use `src` for one of the six studies on the migration
-// page (it links to the entry in the Sources list), or `page` for a research
-// page on this site (it links to that page). `at` is the page or section.
+// page (it links to the entry in the Sources list), `id` for an entry in
+// another page’s Sources list (`#src-${id}`), or `page` for a research page
+// on this site. `at` is the page or section.
 interface Props {
   src?: "kazzaz" | "akbulat" | "chochiev" | "mirzoeva" | "orsam" | "lash";
+  id?: string;
   page?: string;
   label?: string;
   at?: string;
 }
 
-const { src, page, label, at } = Astro.props;
+const { src, id, page, label, at } = Astro.props;
 
 const labels = {
   kazzaz: "Kazzaz",
@@ -22,10 +24,12 @@ const labels = {
 
 const href = src
   ? `#src-${src}`
-  : page?.startsWith("/")
-    ? page
-    : `/people/amin-samkough/research/${page}/`;
-const text = label ?? (src ? labels[src] : page);
+  : id
+    ? `#src-${id}`
+    : page?.startsWith("/")
+      ? page
+      : `/people/amin-samkough/research/${page}/`;
+const text = label ?? (src ? labels[src] : (id ?? page));
 ---
 
 <span class="cite">[<a href={href}>{text}</a>{at ? `, ${at}` : ""}]</span>

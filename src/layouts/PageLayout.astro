@@ -27,4 +27,25 @@ const { title, wide = false, noindex = false } = Astro.props;
   .container.wide {
     max-width: none;
   }
+
+  /* Wide pages hold a family tree that pans inside the remaining viewport. */
+  @media (min-width: 1025px) {
+    .container.wide {
+      display: flex;
+      flex-direction: column;
+      height: calc(100dvh - 2 * clamp(16px, 4vw, 40px));
+      min-height: 0;
+    }
+
+    .container.wide header {
+      flex: none;
+    }
+
+    .container.wide main {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+  }
 </style>

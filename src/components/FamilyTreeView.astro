@@ -111,7 +111,9 @@ const { person, label } = Astro.props;
   }
 
   .tree-scroll {
-    overflow-x: auto;
+    /* Do not set overflow-x here on its own: CSS then treats overflow-y as
+       auto as well, so the wheel is trapped over a box that cannot scroll
+       vertically and the page no longer moves. */
     padding-block: 0.25rem 1rem;
   }
 
@@ -402,6 +404,26 @@ const { person, label } = Astro.props;
   /* ---------- desktop: horizontal, grows left to right ---------- */
 
   @media (min-width: 1025px) {
+    .tree-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tree-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tree {
+      width: max-content;
+      min-width: 100%;
+    }
+
     .tree li {
       display: flex;
       align-items: center;

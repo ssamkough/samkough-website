@@ -8,10 +8,10 @@ Samkough with translated sources.
 
 - **[Astro](https://docs.astro.build)** builds a fully static site. There are no
   UI frameworks. The only browser JavaScript is on the family tree (collapsing
-  branches) and the private files page (signing in).
+  branches) and the private files and notes pages (signing in).
 - **[Netlify](https://www.netlify.com)** builds and hosts it. Every push to
   `main` deploys. `netlify.toml` sets the build command (`npm run build`), the
-  output folder (`dist`), redirects, and the `/private/*` headers.
+  output folder (`dist`), redirects, and the `/private/*` and `/notes/*` headers.
 - **Node 24** (see `.nvmrc`).
 - **Plain CSS** in `src/styles/`, plus small scoped `<style>` blocks in pages
   and components. No Tailwind or CSS framework.
@@ -24,8 +24,8 @@ Samkough with translated sources.
 ```text
 /
 ├── netlify/
-│   ├── functions/        Private files API (sign in, list, download)
-│   └── lib/session.mts   Password check and signed cookie helpers
+│   ├── functions/        Private files and notes API (sign in, list, download)
+│   └── lib/              Password cookie helpers and dated private notes
 ├── public/               Files served as-is (photos, map images, book covers)
 ├── scripts/
 │   └── private-files.mjs Command line tool for managing private PDFs
@@ -85,6 +85,7 @@ his own links through the layout's slot. For another person, create their own
 | `/people/amin-samkough/...` | Biography, images, and the translated research section |
 | `/migration/`, `/more-info/` | One page each |
 | `/private/` | Password-protected files (see below) |
+| `/notes/` | Password-protected dated notes (same sign-in as `/private/`) |
 
 ## Run it locally
 
@@ -107,13 +108,19 @@ people who know a shared family password.
 
 ### How it works
 
-- `/private/` is a normal static page with a password form. It lists files only
-  after a successful sign-in, so the page itself contains no file names.
+- `/private/` and `/notes/` are normal static pages with a password form. They
+  show files or notes only after a successful sign-in, so the pages themselves
+  contain no file names or note text.
 - `POST /api/private/login` checks the password (`PRIVATE_PASSWORD`) and sets a
   signed, `HttpOnly` cookie that lasts 7 days. `POST /api/private/logout`
-  clears it.
+  clears it. The same cookie works on both pages.
 - `GET /api/private/files` lists the files, and `GET /api/private/files/<name>.pdf`
   streams one. Both return `401` without a valid cookie.
+- `GET /api/private/notes` lists dated notes, and `GET /api/private/notes/YYYY-MM-DD`
+  returns one note. Both return `401` without a valid cookie. Add a new entry
+  in `netlify/lib/private-notes.mts` with the date as `YYYY-MM-DD`.
+- The note text is not in the public HTML, but it **is still in this
+  repository**, so it is readable on GitHub. Do not put secrets in notes.
 - Responses are marked `noindex` and `no-store` so search engines and caches
   skip them.
 
@@ -178,16 +185,17 @@ npm run private -- delete amin-passport.pdf
 
 ### Test private files locally
 
-`npm run dev` only serves the static site. To try the sign-in and the file
-list, run the site through the Netlify CLI, which also provides a local
-Blobs store:
+`npm run dev` only serves the static site. To try the sign-in, the file
+list, and the notes, run the site through the Netlify CLI, which also
+provides a local Blobs store:
 
 ```sh
 PRIVATE_PASSWORD=test PRIVATE_SESSION_SECRET=anything npx netlify-cli@latest dev
 ```
 
-Then open `http://localhost:8888/private/`. Files you upload with
-`npm run private` go to your real Netlify site, not to this local store.
+Then open `http://localhost:8888/private/` or `http://localhost:8888/notes/`.
+Files you upload with `npm run private` go to your real Netlify site, not to
+this local store. Notes come from `netlify/lib/private-notes.mts`.
 
 ## Commands
 

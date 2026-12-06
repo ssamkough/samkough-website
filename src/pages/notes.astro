@@ -1,0 +1,242 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+---
+
+<PageLayout title="Notes" noindex>
+  <div id="app" hidden>
+    <section id="login" hidden>
+      <p>These notes are for family only. Enter the password to read them.</p>
+      <form id="login-form">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          autocomplete="current-password"
+          required
+        />
+        <button type="submit">View notes</button>
+        <p id="login-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <section id="notes" hidden>
+      <p class="toolbar">
+        <a href="/private/">Private files</a>
+        <button type="button" id="logout">Sign out</button>
+      </p>
+      <p id="empty" hidden>No notes have been added yet.</p>
+      <nav id="note-nav" aria-label="Note dates" hidden>
+        <ul id="note-list"></ul>
+      </nav>
+      <article id="entry" hidden>
+        <h2 id="entry-date"></h2>
+        <p id="entry-title" class="entry-title"></p>
+        <div id="entry-body"></div>
+      </article>
+    </section>
+  </div>
+  <noscript>
+    <p>This page needs JavaScript to sign in and show the notes.</p>
+  </noscript>
+</PageLayout>
+
+<script>
+  const app = document.querySelector<HTMLElement>("#app")!;
+  const login = document.querySelector<HTMLElement>("#login")!;
+  const notes = document.querySelector<HTMLElement>("#notes")!;
+  const form = document.querySelector<HTMLFormElement>("#login-form")!;
+  const password = document.querySelector<HTMLInputElement>("#password")!;
+  const error = document.querySelector<HTMLElement>("#login-error")!;
+  const list = document.querySelector<HTMLUListElement>("#note-list")!;
+  const nav = document.querySelector<HTMLElement>("#note-nav")!;
+  const empty = document.querySelector<HTMLElement>("#empty")!;
+  const entry = document.querySelector<HTMLElement>("#entry")!;
+  const entryDate = document.querySelector<HTMLElement>("#entry-date")!;
+  const entryTitle = document.querySelector<HTMLElement>("#entry-title")!;
+  const entryBody = document.querySelector<HTMLElement>("#entry-body")!;
+
+  interface NoteSummary {
+    date: string;
+    title: string;
+  }
+
+  interface Note extends NoteSummary {
+    html: string;
+  }
+
+  const summaries: NoteSummary[] = [];
+
+  function selectedDate() {
+    const hash = window.location.hash.replace(/^#/, "");
+    return /^\d{4}-\d{2}-\d{2}$/.test(hash) ? hash : summaries[0]?.date;
+  }
+
+  function renderNav() {
+    list.replaceChildren();
+    const current = selectedDate();
+    for (const item of summaries) {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = `#${item.date}`;
+      a.textContent = item.date;
+      if (item.date === current) a.setAttribute("aria-current", "page");
+      li.append(a);
+      list.append(li);
+    }
+    empty.hidden = summaries.length > 0;
+    nav.hidden = summaries.length === 0;
+  }
+
+  async function showNote(date: string) {
+    const res = await fetch(`/api/private/notes/${encodeURIComponent(date)}`, {
+      credentials: "same-origin",
+    });
+    if (!res.ok) {
+      entry.hidden = true;
+      return;
+    }
+    const note = (await res.json()) as Note;
+    entryDate.textContent = note.date;
+    entryTitle.textContent = note.title;
+    entryBody.innerHTML = note.html;
+    entry.hidden = false;
+    renderNav();
+  }
+
+  async function load() {
+    let res: Response;
+    try {
+      res = await fetch("/api/private/notes", { credentials: "same-origin" });
+    } catch {
+      app.hidden = false;
+      notes.hidden = true;
+      login.hidden = false;
+      return;
+    }
+    app.hidden = false;
+    if (!res.ok) {
+      notes.hidden = true;
+      login.hidden = false;
+      return;
+    }
+    const data = (await res.json()) as { notes: NoteSummary[] };
+    summaries.splice(0, summaries.length, ...data.notes);
+    login.hidden = true;
+    notes.hidden = false;
+    renderNav();
+    const date = selectedDate();
+    if (date) await showNote(date);
+    else entry.hidden = true;
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    error.hidden = true;
+    const res = await fetch("/api/private/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password: password.value }),
+    });
+    if (res.ok) {
+      password.value = "";
+      await load();
+    } else {
+      error.textContent =
+        res.status === 401
+          ? "That password isn't right."
+          : "Something went wrong. Please try again.";
+      error.hidden = false;
+    }
+  });
+
+  document.querySelector("#logout")!.addEventListener("click", async () => {
+    await fetch("/api/private/logout", { method: "POST" });
+    await load();
+  });
+
+  window.addEventListener("hashchange", () => {
+    const date = selectedDate();
+    if (date && !notes.hidden) showNote(date);
+  });
+
+  load();
+</script>
+
+<style>
+  form {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 20rem;
+    margin-block-start: 1rem;
+  }
+
+  input,
+  button {
+    min-height: 44px;
+    padding-inline: 0.75rem;
+  }
+
+  #login-error {
+    color: #a00;
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-block-end: 1.5rem;
+  }
+
+  #note-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin-left: 0;
+    list-style: none;
+  }
+
+  #note-list a[aria-current="page"] {
+    font-weight: 700;
+  }
+
+  .entry-title {
+    font-style: italic;
+    margin-block-end: 1em;
+  }
+
+  #entry-body :global(h2) {
+    margin-block: 1.25em 0.5em;
+  }
+
+  #entry-body :global(ul) {
+    margin-left: 1em;
+  }
+
+  #entry-body :global(pre) {
+    overflow-x: auto;
+    padding: 0.75rem 1rem;
+    border: 1px solid #ddd;
+    background: #fafafa;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 0.85em;
+    line-height: 1.45;
+    white-space: pre;
+  }
+
+  #entry-body :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95em;
+    margin-block: 1em;
+  }
+
+  #entry-body :global(th),
+  #entry-body :global(td) {
+    text-align: start;
+    vertical-align: top;
+    padding: 0.4em 0.6em;
+    border-bottom: 1px solid #ddd;
+  }
+</style>

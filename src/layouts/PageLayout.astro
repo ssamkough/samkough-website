@@ -1,9 +1,9 @@
 ---
 import Layout from "../layouts/Layout.astro";
-const { title, wide = false } = Astro.props;
+const { title, wide = false, noindex = false } = Astro.props;
 ---
 
-<Layout title={title}>
+<Layout title={title} noindex={noindex}>
   <div class:list={["container", { wide }]}>
     <header>
       <a href="/">Home</a>

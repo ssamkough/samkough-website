@@ -2,7 +2,7 @@
 import PageLayout from "../layouts/PageLayout.astro";
 ---
 
-<PageLayout title="Private files">
+<PageLayout title="Private files" noindex>
   <div id="app" hidden>
     <section id="login" hidden>
       <p>These files are shared with family only. Enter the password to view them.</p>
@@ -22,6 +22,7 @@ import PageLayout from "../layouts/PageLayout.astro";
 
     <section id="files" hidden>
       <p>
+        <a href="/notes/">Notes</a>
         <button type="button" id="logout">Sign out</button>
       </p>
       <p id="empty" hidden>No files have been added yet.</p>
@@ -141,6 +142,13 @@ import PageLayout from "../layouts/PageLayout.astro";
 
   #login-error {
     color: #a00;
+  }
+
+  #files > p:first-child {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
   }
 
   #file-list {

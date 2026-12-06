@@ -8,9 +8,21 @@
 [functions]
   directory = "netlify/functions"
 
-# The private files page and its API shouldn't be indexed or cached.
+# The private files page, notes page, and their API shouldn't be indexed or cached.
 [[headers]]
   for = "/private/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
+
+[[headers]]
+  for = "/notes/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
+
+[[headers]]
+  for = "/api/private/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
     Cache-Control = "no-store"

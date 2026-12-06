@@ -47,7 +47,7 @@ markup.
 | File | What it drives |
 | :--- | :--- |
 | `family-tree.ts` | The Samkough family tree page and a page for every named person |
-| `hajo-tree.ts` | The Hajo tree on the extended family trees page |
+| `hajo-tree.ts` | The Hajo family tree and the Ancestry Hajo list |
 | `people.ts` | Works out each person's page, parent, spouse, children and siblings from the tree |
 | `texts.ts` | The Texts index and one page per book |
 | `gallery.ts`, `archive-photos.ts` | Photo galleries on Amin Samkough's pages |
@@ -82,7 +82,9 @@ his own links through the layout's slot. For another person, create their own
 | :--- | :--- |
 | `/` | `src/pages/index.astro` |
 | `/family-tree/` | `src/pages/family-tree.astro` (horizontal on desktop, a vertical outline on tablet and smaller, with collapsible branches) |
-| `/extended-family/` | `src/pages/extended-family.astro` (trees of families connected by marriage, starting with Hajo) |
+| `/extended-family/` | `src/pages/extended-family/index.astro` (list of trees of families connected by marriage) |
+| `/extended-family/hajo/` | Hajo family tree |
+| `/extended-family/hajo-ancestry/` | Hajo people listed on Ancestry |
 | `/people/<name>/` | `src/pages/people/[slug].astro` and `src/layouts/PersonLayout.astro` |
 | `/texts/`, `/texts/<book>/` | `src/pages/texts/` |
 | `/people/amin-samkough/...` | Biography, images, and the translated research section |

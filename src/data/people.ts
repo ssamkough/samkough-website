@@ -37,10 +37,10 @@ export interface PersonRecord {
 
 export const familyTrees: { title: string; href: string; root: Person }[] = [
   { title: "Samkough family tree", href: "/family-tree/", root: familyTree },
-  { title: "Hajo family tree", href: "/extended-family/#hajo", root: hajoTree },
+  { title: "Hajo family tree", href: "/extended-family/hajo/", root: hajoTree },
   {
     title: "Hajo family on Ancestry",
-    href: "/extended-family/#hajo-ancestry",
+    href: "/extended-family/hajo-ancestry/",
     root: ancestryHajoTree,
   },
 ];

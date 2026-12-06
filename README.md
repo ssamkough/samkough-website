@@ -46,12 +46,14 @@ markup.
 
 | File | What it drives |
 | :--- | :--- |
-| `family-tree.ts` | The family tree page and a page for every named person |
+| `family-tree.ts` | The Samkough family tree page and a page for every named person |
+| `hajo-tree.ts` | The Hajo tree on the extended family trees page |
 | `people.ts` | Works out each person's page, parent, spouse, children and siblings from the tree |
 | `texts.ts` | The Texts index and one page per book |
 | `gallery.ts`, `archive-photos.ts` | Photo galleries on Amin Samkough's pages |
 
-**Add or change a person.** Edit `src/data/family-tree.ts`. Add a person under
+**Add or change a person.** Edit `src/data/family-tree.ts` for the Samkough
+line, or `src/data/hajo-tree.ts` for the Hajo extended family. Add a person under
 their parent's `children`, or under a person's `spouses`. Anything you leave out
 shows as "Unknown". A person's page appears at `/people/<name>/` (for example
 `/people/zaramouk-samkough/`) and is linked from their card in the tree. Give
@@ -80,6 +82,7 @@ his own links through the layout's slot. For another person, create their own
 | :--- | :--- |
 | `/` | `src/pages/index.astro` |
 | `/family-tree/` | `src/pages/family-tree.astro` (horizontal on desktop, a vertical outline on tablet and smaller, with collapsible branches) |
+| `/extended-family/` | `src/pages/extended-family.astro` (trees of families connected by marriage, starting with Hajo) |
 | `/people/<name>/` | `src/pages/people/[slug].astro` and `src/layouts/PersonLayout.astro` |
 | `/texts/`, `/texts/<book>/` | `src/pages/texts/` |
 | `/people/amin-samkough/...` | Biography, images, and the translated research section |

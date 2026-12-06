@@ -69,7 +69,13 @@ export const familyTree: Person = {
           died: "May 1952",
           birthplace: "Quneitra, Syria",
           burialPlace: "Al Qabratai cemetery, Quneitra, Syria",
-          spouses: [{ name: "Sadieh Hajo" }],
+          spouses: [
+            {
+              name: "Sadieh Hajo",
+              gender: "female",
+              otherSpellings: ["Saedia", "Sadea", "Said Hajo"],
+            },
+          ],
           note: "Sources disagree on his dates: his birth is given as 1900 or 1903, and his death as 1952 or 1953.",
           children: [
             {

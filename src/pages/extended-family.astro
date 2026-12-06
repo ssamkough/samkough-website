@@ -1,0 +1,47 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import FamilyTreeView from "../components/FamilyTreeView.astro";
+import { ancestryHajoTree, hajoTree } from "../data/hajo-tree";
+---
+
+<PageLayout title="Extended family trees" wide>
+  <p class="intro">
+    Trees of families connected to the Samkoughs by marriage. They are not
+    the Samkough line. See the
+    <a href="/family-tree/">Samkough family tree</a>
+    for that. Tap a card to see where that person was born and buried, and
+    use the
+    <span class="intro-sign">+</span> / <span class="intro-sign">−</span>
+    buttons to collapse or expand a branch.
+  </p>
+
+  <section id="hajo">
+    <h2>Hajo</h2>
+    <p class="intro">
+      Sadieh Hajo (also written Saedia and Sadea) married Amin Samkough.
+      Fakhri Hajou (Mohammed Fakhri Hajo on Ancestry) is her brother.
+      Ancestry’s vertical chart names Omar Hajo (1878–1949) as their
+      father. Ancestry pairs Omar with Ilman Lawej (1890–1917); that
+      death year is before several of Omar’s children’s listed births, so
+      Ilman is not treated here as a settled mother.
+    </p>
+    <FamilyTreeView person={hajoTree} label="Hajo family tree" />
+  </section>
+
+  <section id="hajo-ancestry">
+    <h2>Hajo family on Ancestry</h2>
+    <p class="intro">
+      Ancestry’s HajoFamilyTree lists <strong>44 people</strong> with the
+      surname Hajo. Dates and places come from that list view.
+      Parent-child links follow the vertical chart, whose root is Ibrahim
+      Hajo (about 1805). People on the Hajo list who were not shown as a
+      child on this chart (some branches were collapsed) sit in a
+      separate group so they are not attached to Ibrahim by guesswork.
+      Ancestry spells Sadieh as Saedia and Fakhri as Mohammed Fakhri;
+      those are the same two people as in the Hajo tree above. Spouses
+      who do not have the surname Hajo are shown next to a Hajo person
+      and are not extra Hajo records.
+    </p>
+    <FamilyTreeView person={ancestryHajoTree} label="Hajo people listed on Ancestry" />
+  </section>
+</PageLayout>

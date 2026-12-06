@@ -28,3 +28,6 @@ pnpm-debug.log*
 
 # keep private documents out of this public repo
 private/
+
+# local screenshot crops
+.tmp-hajo/

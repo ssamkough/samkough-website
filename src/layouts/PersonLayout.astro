@@ -13,7 +13,7 @@ const { slug } = Astro.props;
 const record = getPersonRecord(slug);
 if (!record) throw new Error(`No person in the family tree has the page "${slug}".`);
 
-const { person, parent, spouses, children, siblings, works } = record;
+const { person, parent, spouses, children, siblings, works, trees } = record;
 const hasExtra = Astro.slots.has("default");
 
 const parentLabel =
@@ -187,7 +187,30 @@ const showBuried = !person.living;
         </>
       )
     }
-    <p>See the <a href="/family-tree/">family tree</a>.</p>
+    <p>
+      {
+        trees.length === 0 ? (
+          <>
+            See the <a href="/family-tree/">family tree</a>.
+          </>
+        ) : trees.length === 1 ? (
+          <>
+            See the <a href={trees[0].href}>{trees[0].title}</a>.
+          </>
+        ) : (
+          <>
+            See the{" "}
+            {trees.map((tree, i) => (
+              <>
+                {i > 0 && (i === trees.length - 1 ? " and " : ", ")}
+                <a href={tree.href}>{tree.title}</a>
+              </>
+            ))}
+            .
+          </>
+        )
+      }
+    </p>
   </section>
 </PageLayout>
 

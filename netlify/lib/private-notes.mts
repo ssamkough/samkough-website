@@ -25,9 +25,8 @@ export const notes: Note[] = [
     title: "Oral line of Abdul Samkough, and public web research",
     html: `
 <p>
-  A relative with the last name Samkough is not yet placed on the public
-  Amin Samkough tree. His father is named Abdul Samkough. He described his
-  father’s side as follows.
+  Omar Samkough is not yet placed on the public Amin Samkough tree. His
+  father is named Abdul Samkough. He described his father’s side as follows.
 </p>
 <p>
   His father’s father is Fakkradeen. His father’s mother is Asima. His
@@ -45,7 +44,7 @@ export const notes: Note[] = [
 Ismail
 ├── Fakkradeen  ∞  Asima
 │   └── Abdul Samkough
-│       └── [relative] Samkough
+│       └── Omar Samkough
 └── Ibrahim (Amja)
 </pre>
 <p>
@@ -63,8 +62,13 @@ Ismail
   </thead>
   <tbody>
     <tr>
+      <td>Omar Samkough</td>
+      <td>Son of Abdul; the relative who described this line</td>
+      <td>Not placed on the public Amin Samkough tree.</td>
+    </tr>
+    <tr>
       <td>Abdul Samkough</td>
-      <td>Father of the relative</td>
+      <td>Father of Omar</td>
       <td>
         A business listing names Abdul Samkough as Director of Plant
         Operations at Just Packaging, South Plainfield, New Jersey. No

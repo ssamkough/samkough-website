@@ -64,7 +64,6 @@ export const fakhriHajou: Person = {
     "Khazhu Fakhri",
     "Фахри Хажу",
   ],
-  label: "Brother of Sadieh Hajo",
   born: "1921",
   died: "2012",
   birthplace: "Quneitra, Syrian Arab Republic",
@@ -111,20 +110,9 @@ const omarHajo1878: Person = listed({
   birthplace: "Inebol, Bursa, Turkey",
   died: "1949",
   deathplace: "Kuneitra, Syria",
-  label: "Father of Sadieh Hajo and Fakhri Hajou",
   note: "Ancestry lists two people named Omar Hajo. This one was born in 1878. The vertical chart places him as a child of Osman Ibrahim Hajo and Naoe, and as Nabil’s great-grandfather, paired with Ilman Lawej.",
   spouses: [ilmanLawej],
 });
-
-/**
- * Sadieh Hajo and Fakhri Hajou. Ancestry’s chart names Omar Hajo (1878–1949)
- * as their father. Shown on the extended family trees page, not on the
- * Samkough tree.
- */
-export const hajoTree: Person = {
-  ...omarHajo1878,
-  children: [sadiehHajo, fakhriHajou],
-};
 
 const nabilYadekHajo = listed({
   name: "Nabil Yadek Hajo",
@@ -459,9 +447,9 @@ const unplacedOnChart: Person[] = [
  * were not shown as a child on that chart sit in a separate group so they
  * are not attached to Ibrahim by guesswork.
  */
-export const ancestryHajoTree: Person = {
+export const hajoTree: Person = {
   name: "Unknown",
-  label: "Hajo family on Ancestry (44 people named Hajo)",
+  label: "Hajo family (44 people named Hajo)",
   note: "Taken from the Ancestry list filtered to surname Hajo (44 of 44 people). Parent-child links follow the vertical chart: Ibrahim Hajo is the root of that chart. People who appear on the Hajo list but were not shown as a child on this screenshot are listed separately, not attached as Ibrahim’s children.",
   sources: [...ancestryList, ...ancestryChart],
   children: [

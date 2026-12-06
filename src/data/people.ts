@@ -1,5 +1,5 @@
 import { familyTree, type Person } from "./family-tree";
-import { ancestryHajoTree, hajoTree } from "./hajo-tree";
+import { hajoTree } from "./hajo-tree";
 import { texts, type Text } from "./texts";
 
 export const isNamed = (person: Person) => person.name !== "Unknown";
@@ -38,11 +38,6 @@ export interface PersonRecord {
 export const familyTrees: { title: string; href: string; root: Person }[] = [
   { title: "Samkough family tree", href: "/family-tree/", root: familyTree },
   { title: "Hajo family tree", href: "/extended-family/hajo/", root: hajoTree },
-  {
-    title: "Hajo family on Ancestry",
-    href: "/extended-family/hajo-ancestry/",
-    root: ancestryHajoTree,
-  },
 ];
 
 const personScore = (person: Person) =>

@@ -113,3 +113,8 @@
   from = "/people/amin-samkough/arabic-wikipedia-amin-ayyub-samkoug/"
   to = "/people/amin-samkough/research/arabic-wikipedia-amin-ayyub-samkoug/"
   status = 301
+
+[[redirects]]
+  from = "/extended-family/hajo-ancestry/"
+  to = "/extended-family/hajo/"
+  status = 301
